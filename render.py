@@ -47,7 +47,7 @@ def wrap(draw, text, fnt, max_w):
 
 def draw_hero(d):
     """Flat editorial illustration: Reko Diq desert mine at dusk. No text."""
-    x0, y0, x1, y1 = 24, 116, 1000, 330
+    x0, y0, x1, y1 = 24, 116, 1000, 276
     # sky gradient
     for i in range(y1 - y0):
         t = i / (y1 - y0)
@@ -56,39 +56,79 @@ def draw_hero(d):
         b = int(164 - 30 * t)
         d.line([(x0, y0 + i), (x1, y0 + i)], fill=(r, g, b))
     # sun
-    d.ellipse([880, 132, 950, 202], fill=(255, 214, 130))
-    d.ellipse([892, 144, 938, 190], fill=(255, 232, 170))
+    d.ellipse([884, 128, 950, 194], fill=(255, 214, 130))
+    d.ellipse([896, 140, 938, 182], fill=(255, 232, 170))
+    # flat clouds
+    for cx0, cy0, cw0 in [(120, 132, 90), (330, 126, 70), (700, 138, 80)]:
+        d.ellipse([cx0, cy0, cx0 + cw0, cy0 + 14], fill=(252, 240, 220))
+        d.ellipse([cx0 + 14, cy0 - 6, cx0 + cw0 - 14, cy0 + 10], fill=(252, 240, 220))
+    # birds
+    for bx, by in [(420, 140), (445, 132), (760, 128)]:
+        d.arc([bx, by, bx + 12, by + 8], 200, 340, fill=(60, 44, 30), width=2)
+        d.arc([bx + 12, by, bx + 24, by + 8], 200, 340, fill=(60, 44, 30), width=2)
     # far mountains
-    d.polygon([(24, 300), (180, 200), (330, 290), (470, 210), (640, 295),
-               (800, 215), (1000, 285), (1000, 330), (24, 330)],
+    d.polygon([(24, 254), (180, 179), (330, 246), (470, 186), (640, 250),
+               (800, 190), (1000, 242), (1000, 276), (24, 276)],
               fill=(122, 96, 78))
-    d.polygon([(24, 330), (200, 245), (380, 320), (560, 250), (760, 325),
-               (1000, 260), (1000, 330), (24, 330)], fill=(94, 72, 58))
+    d.polygon([(24, 276), (200, 212), (380, 268), (560, 216), (760, 272),
+               (1000, 224), (1000, 276), (24, 276)], fill=(94, 72, 58))
     # open-pit mine terraces (left)
-    cx, cy = 300, 330
+    cx, cy = 300, 276
     for k, (rw, rh, col) in enumerate([
-            (300, 92, (176, 128, 84)),
-            (240, 72, (150, 104, 66)),
-            (180, 52, (126, 84, 52)),
-            (120, 34, (102, 66, 40)),
-            (60, 18, (78, 50, 30))]):
+            (225, 69, (176, 128, 84)),
+            (180, 54, (150, 104, 66)),
+            (135, 39, (126, 84, 52)),
+            (90, 25, (102, 66, 40)),
+            (45, 13, (78, 50, 30))]):
         d.pieslice([cx - rw, cy - rh, cx + rw, cy + rh], 180, 360, fill=col)
         d.arc([cx - rw, cy - rh, cx + rw, cy + rh], 180, 360, fill=(60, 40, 26), width=2)
     # haul road
-    d.polygon([(cx - 260, 330), (cx - 60, 268), (cx - 40, 280), (cx - 240, 330)],
+    d.polygon([(cx - 195, 276), (cx - 45, 224), (cx - 30, 234), (cx - 180, 276)],
               fill=(214, 190, 150))
     # camp buildings (right)
-    for bx, bw, bh in [(660, 70, 34), (740, 52, 26), (800, 84, 40)]:
-        d.rectangle([bx, 330 - bh, bx + bw, 330], fill=(240, 232, 214))
-        d.rectangle([bx, 330 - bh, bx + bw, 330 - bh + 4], fill=(158, 28, 24))
+    for bx, bw, bh in [(660, 70, 26), (740, 52, 20), (800, 84, 30)]:
+        d.rectangle([bx, 276 - bh, bx + bw, 276], fill=(240, 232, 214))
+        d.rectangle([bx, 276 - bh, bx + bw, 276 - bh + 4], fill=(158, 28, 24))
         for wx in range(bx + 8, bx + bw - 8, 16):
-            d.rectangle([wx, 330 - bh + 10, wx + 8, 330 - bh + 18], fill=(40, 52, 70))
+            d.rectangle([wx, 276 - bh + 8, wx + 8, 276 - bh + 14], fill=(40, 52, 70))
+    # rescue vehicles near the camp: ambulance + truck
+    # ambulance
+    ax, ay = 600, 262
+    d.rectangle([ax, ay, ax + 34, ay + 12], fill=(255, 255, 255))
+    d.rectangle([ax + 24, ay - 6, ax + 34, ay + 12], fill=(255, 255, 255))
+    d.rectangle([ax + 26, ay - 3, ax + 32, ay + 3], fill=(158, 28, 24))
+    d.rectangle([ax + 2, ay + 4, ax + 8, ay + 10], fill=(40, 52, 70))
+    d.ellipse([ax + 4, ay + 11, ax + 11, ay + 17], fill=(30, 30, 30))
+    d.ellipse([ax + 23, ay + 11, ax + 30, ay + 17], fill=(30, 30, 30))
+    # haul truck on the road
+    tx, ty = 430, 258
+    d.rectangle([tx, ty, tx + 40, ty + 12], fill=(214, 160, 60))
+    d.rectangle([tx + 30, ty - 7, tx + 40, ty + 12], fill=(180, 130, 40))
+    d.ellipse([tx + 5, ty + 11, tx + 12, ty + 17], fill=(30, 30, 30))
+    d.ellipse([tx + 28, ty + 11, tx + 35, ty + 17], fill=(30, 30, 30))
+    # second helicopter (smaller, left)
+    hx2, hy2 = 180, 150
+    d.rectangle([hx2 + 4, hy2 - 7, hx2 + 36, hy2 - 5], fill=(40, 40, 44))
+    d.ellipse([hx2, hy2, hx2 + 34, hy2 + 11], fill=(40, 40, 44))
+    d.polygon([(hx2 + 30, hy2 + 4), (hx2 + 62, hy2), (hx2 + 62, hy2 + 3), (hx2 + 31, hy2 + 8)],
+              fill=(40, 40, 44))
+    d.rectangle([hx2 + 9, hy2 + 11, hx2 + 12, hy2 + 19], fill=(40, 40, 44))
+    d.rectangle([hx2 + 22, hy2 + 11, hx2 + 25, hy2 + 19], fill=(40, 40, 44))
+    d.rectangle([hx2 + 5, hy2 + 19, hx2 + 29, hy2 + 21], fill=(40, 40, 44))
+    # terrain texture: rocks and scrub on the foreground
+    for rx, ry, rr in [(60, 268, 3), (120, 272, 2), (520, 270, 3), (580, 266, 2),
+                       (940, 270, 3), (360, 272, 2), (700, 272, 2)]:
+        d.ellipse([rx - rr, ry - rr, rx + rr, ry + rr], fill=(90, 66, 48))
+    for sx, sy in [(90, 262), (500, 264), (920, 264), (250, 268)]:
+        d.line([(sx, sy), (sx - 4, sy - 6)], fill=(90, 90, 40), width=2)
+        d.line([(sx, sy), (sx + 4, sy - 6)], fill=(90, 90, 40), width=2)
+        d.line([(sx, sy), (sx, sy - 7)], fill=(90, 90, 40), width=2)
     # watchtower
-    d.rectangle([900, 268, 906, 330], fill=(60, 44, 30))
-    d.rectangle([884, 252, 922, 270], fill=(60, 44, 30))
-    d.rectangle([890, 258, 916, 266], fill=(255, 232, 170))
+    d.rectangle([900, 224, 906, 276], fill=(60, 44, 30))
+    d.rectangle([884, 212, 922, 226], fill=(60, 44, 30))
+    d.rectangle([890, 217, 916, 223], fill=(255, 232, 170))
     # rescue helicopter silhouette
-    hx, hy = 540, 158
+    hx, hy = 540, 148
     d.rectangle([hx + 6, hy - 10, hx + 52, hy - 8], fill=(40, 40, 44))  # rotor
     d.ellipse([hx, hy, hx + 48, hy + 16], fill=(40, 40, 44))  # body
     d.polygon([(hx + 42, hy + 6), (hx + 92, hy), (hx + 92, hy + 5), (hx + 44, hy + 11)],
@@ -111,10 +151,10 @@ def main():
     f_lead_h = font(SERIF, 33)
     f_lead_b = font(SANS, 16)
     f_src = font(SANS, 12)
-    f_card_k = font(SANS_B, 12)
-    f_card_h = font(SANS_B, 16)
-    f_card_b = font(SANS, 13)
-    f_card_s = font(SANS, 11)
+    f_card_k = font(SANS_B, 11)
+    f_card_h = font(SANS_B, 15)
+    f_card_b = font(SANS, 12)
+    f_card_s = font(SANS, 10)
     f_foot = font(SANS, 11)
 
     # ---- masthead ----
@@ -126,17 +166,17 @@ def main():
 
     # ---- hero illustration ----
     draw_hero(d)
-    d.rectangle([24, 116, 1000, 330], outline=INK, width=2)
+    d.rectangle([24, 116, 1000, 276], outline=INK, width=2)
 
     # ---- lead story ----
-    y = 344
+    y = 288
     d.text((24, y), "LEAD  \u2014  REKO DIQ, PAKISTAN", font=f_kick, fill=RED, anchor="lm")
-    y += 30
+    y += 28
     lead_head = "Siege ends at Reko Diq: 8 dead, 1,000 rescued"
     for ln in wrap(d, lead_head, f_lead_h, 976):
         d.text((24, y), ln, font=f_lead_h, fill=INK, anchor="lm")
         y += 38
-    y += 4
+    y += 2
     lead_body = ("Pakistan's special forces ended the siege at Barrick's Reko Diq "
                  "copper-gold mine on Saturday night. Eight people were killed \u2014 "
                  "three foreign workers and five Pakistanis \u2014 and all seven "
@@ -144,12 +184,12 @@ def main():
                  "Balochistan Liberation Front claimed the attack.")
     for ln in wrap(d, lead_body, f_lead_b, 976):
         d.text((24, y), ln, font=f_lead_b, fill=INK, anchor="lm")
-        y += 21
-    y += 4
+        y += 20
+    y += 2
     d.text((24, y), "Sources: CNN, Al Jazeera  \u00b7  6 Dec 2026", font=f_src, fill=GREY, anchor="lm")
-    d.line([(24, 486), (1000, 486)], fill=RULE, width=1)
+    d.line([(24, 418), (1000, 418)], fill=RULE, width=1)
 
-    # ---- story grid: 3 cols x 4 rows ----
+    # ---- story grid: 3 cols x 5 rows ----
     stories = [
         ("MARKETS", "Bitcoin crashes below $50,000",
          "Fell to about $42,000 on Saturday, its lowest since February 2024, "
@@ -192,36 +232,45 @@ def main():
         ("SPORT", "Gukesh survives; Sindarov still leads",
          "Game 9 drawn in 41 moves on 4 Dec; Sindarov leads 5.5\u20133.5. Game 10 today.",
          "FIDE, ANI"),
+        ("ECONOMY", "US jobs stall: payrolls fall 6,000",
+         "November payrolls fell 6,000, far below forecasts; the jobless rate eased to 4.0%.",
+         "Reuters, BLS"),
+        ("UKRAINE", "West presses Russia to name a talks date",
+         "The US, EU, NATO and Ukraine said on 4 Dec they are 'fully prepared' for peace talks.",
+         "AFP"),
+        ("CUBA", "Storm sinks cargo ship off Cuba",
+         "A storm sank a ship carrying 208 containers; two crew died, one is missing, goods washed ashore.",
+         "weather.com"),
     ]
 
-    cw, ch, gx, gy = 312, 118, 20, 8
-    x0, y0 = 24, 496
+    cw, ch, gx, gy = 312, 109, 20, 6
+    x0, y0 = 24, 428
     for i, (kick, head, body, src) in enumerate(stories):
         cx = x0 + (i % 3) * (cw + gx)
         cy = y0 + (i // 3) * (ch + gy)
         d.rectangle([cx, cy, cx + cw, cy + ch], fill=CARD_BG, outline=RULE, width=1)
         d.rectangle([cx, cy, cx + cw, cy + 3], fill=RED)
         tx = cx + 10
-        ty = cy + 10
+        ty = cy + 9
         d.text((tx, ty), kick, font=f_card_k, fill=RED, anchor="lm")
-        ty += 18
+        ty += 16
         for ln in wrap(d, head, f_card_h, cw - 20)[:2]:
             d.text((tx, ty), ln, font=f_card_h, fill=INK, anchor="lm")
-            ty += 19
+            ty += 18
         ty += 2
         # body lines must fit above the source line: budget by remaining space
         src_y = cy + ch - 10
-        max_body = max(1, (src_y - 6 - ty) // 16)
+        max_body = max(1, (src_y - 6 - ty) // 15)
         for ln in wrap(d, body, f_card_b, cw - 20)[:max_body]:
             d.text((tx, ty), ln, font=f_card_b, fill=INK, anchor="lm")
-            ty += 16
+            ty += 15
         d.text((tx, src_y), "Source: %s  \u00b7  6 Dec 2026" % src,
                font=f_card_s, fill=GREY, anchor="lm")
 
     # ---- footer ----
     d.line([(24, 998), (1000, 998)], fill=INK, width=1)
     d.text((W // 2, 1010),
-           "13 stories, each sourced and dated  \u00b7  News as reported by 6 Dec 2026 (UTC)  \u00b7  The Sunday Ledger",
+           "16 stories, each sourced and dated  \u00b7  News as reported by 6 Dec 2026 (UTC)  \u00b7  The Sunday Ledger",
            font=f_foot, fill=GREY, anchor="mm")
 
     img.save("entry.png", optimize=True)
